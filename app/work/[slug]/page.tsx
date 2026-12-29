@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { ExternalLink } from "@/components/ExternalLink"
 import { cardClass, Demo } from "@/components/demos"
 import { SiteHeader } from "@/components/SiteHeader"
 import { profile } from "@/data/profile"
@@ -38,9 +39,9 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
                 {c.name}. {c.role}
               </p>
               {c.url && (
-                <a className="key" href={c.url.href}>
+                <ExternalLink className="key" href={c.url.href}>
                   {c.url.label}
-                </a>
+                </ExternalLink>
               )}
             </div>
             <Demo slug={c.slug} />

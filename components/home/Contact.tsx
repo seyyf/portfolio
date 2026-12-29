@@ -1,3 +1,4 @@
+import { ExternalLink } from "@/components/ExternalLink"
 import { profile } from "@/data/profile"
 
 import { ContactForm } from "./ContactForm"
@@ -30,9 +31,9 @@ export function Contact() {
               <a className="key k-ink" href={`mailto:${profile.email}`}>
                 {profile.email}
               </a>
-              <a className="key" href={profile.linkedin}>
+              <ExternalLink className="key" href={profile.linkedin}>
                 LinkedIn
-              </a>
+              </ExternalLink>
               <a className="key" href={profile.cvPdf} download>
                 Download CV
               </a>

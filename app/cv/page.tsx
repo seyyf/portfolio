@@ -2,6 +2,7 @@ import { ArrowLeft, Download } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { ExternalLink } from "@/components/ExternalLink"
 import { education, languages, profile } from "@/data/profile"
 import { areas, skills } from "@/data/skills"
 import { cases, clientSites, jobs } from "@/data/work"
@@ -53,7 +54,7 @@ export default function CvPage() {
           <h1 className="text-[2rem] font-bold tracking-tight print:text-[20pt]">{profile.name}</h1>
           <p className="text-lg print:text-[11pt]">{profile.title}</p>
           <p className="mt-1 text-[0.875rem] text-[#444] print:text-[8.5pt]">
-            {profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a> · <a href={profile.linkedin}>{profile.linkedinLabel}</a>
+            {profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a> · <ExternalLink href={profile.linkedin}>{profile.linkedinLabel}</ExternalLink>
           </p>
           <div aria-hidden="true" className="mt-4 h-[3px] w-24 rounded-full bg-[#00744a] print:mt-2.5" />
         </header>

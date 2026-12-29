@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { ExternalLink } from "@/components/ExternalLink"
 import { cardClass, Demo } from "@/components/demos"
 import { cases, clientSites } from "@/data/work"
 
@@ -24,9 +25,9 @@ export function Work() {
                       Read the case study
                     </Link>
                     {c.url && (
-                      <a className="key k-yellow" href={c.url.href}>
+                      <ExternalLink className="key k-yellow" href={c.url.href}>
                         {c.url.label}
-                      </a>
+                      </ExternalLink>
                     )}
                   </div>
                   {c.stack.length > 0 && <p className="foot">{c.stack.join(", ")}</p>}
@@ -43,10 +44,10 @@ export function Work() {
               </div>
               <div className="sites">
                 {clientSites.map((s) => (
-                  <a href={s.url} key={s.name}>
+                  <ExternalLink href={s.url} key={s.name}>
                     <b>{s.name}</b>
                     {s.description}
-                  </a>
+                  </ExternalLink>
                 ))}
               </div>
             </article>

@@ -22,11 +22,11 @@ function resolveSiteUrl() {
 
 export const siteUrl = resolveSiteUrl()
 
-export const siteName = `${profile.name} — ${profile.edition}`
+export const siteName = profile.name
 
 /** The share image (app/opengraph-image.png). Pages that set their own Open Graph block must list it
  *  again, or they lose it: Next.js replaces the parent's openGraph object instead of merging it. */
-const shareImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt: `${profile.name}, ${profile.title}: ${profile.edition}` }
+const shareImage = { url: "/opengraph-image.png", width: 1200, height: 630, alt: `${profile.name}, ${profile.title}` }
 
 /** Open Graph + Twitter + canonical for a page, as paths relative to `metadataBase`. */
 export function pageMeta(path: string, title: string, description: string, type: "website" | "article" | "profile" = "website"): Metadata {

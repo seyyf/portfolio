@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Seyf Mejri, Fullstack JavaScript Developer (mockup 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
+<style>
+/* Concept E, In pieces. Static mockup: not part of the app.
+   Scrolling breaks the old CRM apart and builds the new one. Every button and skill is a keycap you can press.
+   With reduced motion, everything below is a plain readable page. */
+:root {
+  --ink: #0e2a20; --soft: #46594f; --white: #fff; --mist: #eef4f0;
+  --yellow: #ffd22e; --yellow-d: #d9a800; --green: #00573a; --green-d: #00351f; --mint: #79e2ac; --mint-d: #3fb27c;
+  --orange: #ff8a3d; --orange-d: #d4621a; --pink: #ffa3cf; --pink-d: #dd6fa6; --sky: #8cbcff; --sky-d: #5a8edb;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 450 1.0625rem/1.55 "Mona Sans", "Segoe UI", sans-serif; color: var(--ink); background: var(--white); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; } ul { list-style: none; padding: 0; } button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 8px; }
+[tabindex="-1"]:focus { outline: none; }
+.wrap { max-width: 86rem; margin-inline: auto; padding-inline: var(--gutter); }
+h1, h2, h3 { font-stretch: 118%; font-weight: 850; line-height: .98; letter-spacing: -.045em; }
+h2 { font-size: clamp(2.75rem, 7.6vw, 7rem); }
+h3 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.035em; line-height: 1; }
+.skip { position: fixed; left: -999px; z-index: 60; background: #fff; padding: .75rem 1rem; } .skip:focus { left: 1rem; top: 1rem; }
+
+/* Keycap: a top face that sinks into its side when pressed */
+.key { --c: var(--white); --d: #b9c9c0; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; padding: 0 1.4rem; border: 0; border-radius: 12px; background: var(--c); color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 7px 0 var(--d); transition: transform .16s cubic-bezier(.3,1.6,.5,1), box-shadow .16s cubic-bezier(.3,1.6,.5,1); position: relative; }
+.key::after { content: ""; position: absolute; inset: 0 0 -7px; } /* keeps the pointer on the key while it moves */
+.key:hover { transform: translateY(-3px); box-shadow: 0 10px 0 var(--d); }
+.key:active, .key.down { transform: translateY(6px); box-shadow: 0 1px 0 var(--d); }
+.k-ink { --c: var(--green); --d: var(--green-d); color: #fff; } .k-mint { --c: var(--mint); --d: var(--mint-d); } .k-orange { --c: var(--orange); --d: var(--orange-d); } .k-pink { --c: var(--pink); --d: var(--pink-d); } .k-sky { --c: var(--sky); --d: var(--sky-d); } .k-yellow { --c: var(--yellow); --d: var(--yellow-d); }
+
+/* Header */
+.top { position: fixed; z-index: 50; inset: .75rem .75rem auto; background: #fff; border-radius: 16px; display: flex; align-items: center; gap: 1.5rem; padding: .6rem .7rem .8rem 1.25rem; max-width: 84rem; margin-inline: auto; }
+.who { margin-right: auto; text-decoration: none; line-height: 1.2; } .who b { display: block; font-weight: 800; font-stretch: 115%; font-size: 1.125rem; } .who span { font-size: .875rem; color: var(--soft); }
+.top nav { display: flex; gap: .25rem; } .top nav a { text-decoration: none; font-weight: 650; padding: .6rem .9rem; border-radius: 10px; transition: background .2s; } .top nav a:hover, .top nav a.on { background: var(--yellow); }
+.top .key { min-height: 2.5rem; padding-inline: 1rem; box-shadow: 0 5px 0 var(--d); } .top .key:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--d); }
+
+/* Hero scene */
+.scene { background: var(--yellow); position: relative; overflow: hidden; padding: 7.5rem 0 4rem; }
+h1 { font-size: clamp(2.6rem, 7.3vw, 8rem); } h1 > span { display: block; } h1 .ch { display: inline-block; transform-origin: 50% 88%; } h1 br { display: none; }
+.lede { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; margin-top: clamp(1.25rem, 2.5vw, 2rem); } .lede p { max-width: 35rem; font-size: 1.1875rem; line-height: 1.45; font-weight: 500; flex: 1 1 22rem; }
+.acts { display: flex; flex-wrap: wrap; gap: 1rem; }
+.stage { perspective: 1400px; margin-top: 3rem; }
+.win { position: relative; width: min(92vw, 70rem, 100svh * 1.15); margin-inline: auto; aspect-ratio: 1.72; container-type: inline-size; }
+.anim .scene { height: 100svh; min-height: 36rem; padding-bottom: 0; } .anim .stage { position: absolute; inset-inline: 0; margin: 0; top: 0; }
+.old, .tile { position: absolute; inset: 0; } html:not(.anim) .old { display: none; }
+.old { pointer-events: none; }
+.sheet { position: absolute; inset: 0; overflow: hidden; border-radius: 6px; font: 11px/1.3 Tahoma, Verdana, sans-serif; color: #222; background: #c9ced4; }
+.sheet .bar { height: 30px; background: linear-gradient(#5d87b5, #33608f); color: #fff; font-weight: bold; padding: 8px 10px; }
+.sheet .menu { background: linear-gradient(#f6f6f6, #d5d9de); border-bottom: 1px solid #98a0a8; padding: 5px 8px; display: flex; gap: 14px; white-space: nowrap; }
+.sheet .cols { display: flex; gap: 6px; padding: 6px; } .sheet .tree { width: 140px; flex: none; background: #fff; border: 1px solid #98a0a8; padding: 6px; height: 700px; line-height: 1.8; color: #14467a; white-space: pre; } .sheet .main { flex: 1; min-width: 0; }
+.sheet .filter { background: #e9ecef; border: 1px solid #98a0a8; padding: 6px; display: flex; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 6px; } .sheet i { display: inline-block; background: #fff; border: 1px solid #7f8a95; width: 86px; height: 18px; vertical-align: middle; margin-left: 4px; } .sheet .b { background: linear-gradient(#fff, #ccd1d6); border: 1px solid #7f8a95; padding: 2px 9px; }
+.sheet table { border-collapse: collapse; width: 100%; background: #fff; } .sheet th { background: linear-gradient(#eef1f4, #c6ccd3); text-align: left; } .sheet th, .sheet td { border: 1px solid #a9b1b9; padding: 5px; white-space: nowrap; } .sheet tr:nth-child(even) td { background: #edf2f7; } .sheet u { color: #14467a; }
+.new { position: absolute; inset: 0; background: var(--mist); border-radius: 18px; padding: 1.6cqw; display: grid; grid-template: auto auto 1fr / 19cqw 1fr 1fr 1fr; gap: 1.4cqw; font-size: max(11px, 1.35cqw); line-height: 1.3; }
+.new > * { border-radius: 12px; background: #fff; }
+.n-side { grid-row: 1 / -1; background: var(--green) !important; color: #fff; padding: 2cqw 1.2cqw; } .n-side b { display: block; font-size: 1.6em; font-weight: 800; padding: 0 1cqw 1.6cqw; } .n-side span { display: block; padding: 1cqw; border-radius: 8px; } .n-side span:nth-of-type(1) { background: var(--mint); color: var(--ink); font-weight: 700; }
+.n-title { grid-column: 2 / -1; background: none !important; display: flex; justify-content: space-between; align-items: center; } .n-title strong { font-size: 2.4em; font-weight: 850; font-stretch: 118%; letter-spacing: -.03em; } .n-title em { font-style: normal; font-weight: 700; background: var(--orange); border-radius: 10px; padding: 1cqw 1.6cqw; }
+.n-tile { padding: 1.5cqw; height: 13cqw; display: flex; flex-direction: column; justify-content: space-between; font-weight: 700; } .n-tile svg { width: 100%; height: 6.5cqw; display: block; } .t1 { background: var(--yellow) !important; } .t2 { background: var(--sky) !important; } .t3 { background: var(--pink) !important; }
+.n-rows { grid-column: 2 / -1; background: none !important; display: grid; gap: .8cqw; align-content: start; } .n-row { background: #fff; border-radius: 10px; display: grid; grid-template-columns: 3.6cqw 1.4fr 1.2fr 11.5em; gap: 1.4cqw; align-items: center; padding: .75cqw 1.2cqw; }
+.n-row i { font-style: normal; width: 3.4cqw; height: 3.4cqw; min-width: 24px; min-height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .8em; background: var(--mint); } .n-row b { font-weight: 700; } .n-row span:last-child { white-space: nowrap; justify-self: start; border-radius: 99px; padding: .2em .8em; font-weight: 700; background: #d8e8ff; } .n-row .ok { background: #c6f3da !important; } .n-row .wait { background: #ffeaa0 !important; }
+.toast { position: absolute; right: -2.5cqw; bottom: 5cqw; z-index: 3; background: var(--ink); color: #fff; font-weight: 700; border-radius: 14px; padding: .9rem 1.3rem; display: flex; gap: .7rem; align-items: center; } .toast svg { width: 1.6rem; }
+.note { position: absolute; z-index: 4; bottom: 1rem; left: 0; right: 0; text-align: center; font-size: .9375rem; font-weight: 600; } html:not(.anim) .note { position: static; margin-top: 1.5rem; }
+.bit { position: absolute; z-index: 2; display: none; } .anim .bit { display: block; } .bit > * { display: block; }
+.toggle { width: 6.5rem; height: 3.4rem; border: 0; border-radius: 99px; background: var(--white); padding: .4rem; transition: background .25s; } .toggle::before { content: ""; display: block; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--orange); transition: transform .35s cubic-bezier(.3,1.7,.5,1); } .toggle[aria-checked=true] { background: var(--green); } .toggle[aria-checked=true]::before { transform: translateX(3.1rem); background: var(--mint); }
+
+/* Statement */
+.say { padding-block: clamp(6rem, 15vw, 13rem); } .say p { font-size: clamp(2rem, 5.2vw, 4.75rem); line-height: 1.08; font-weight: 800; font-stretch: 110%; letter-spacing: -.035em; max-width: 19em; }
+
+/* Work: a deck of cards */
+.deck { padding-top: 3rem; display: grid; gap: 2rem; }
+.card { border-radius: 32px; display: grid; grid-template-columns: 1fr 1fr; min-height: min(41rem, 100svh - 9rem); overflow: hidden; transform-origin: 50% 0; }
+.txt { padding: clamp(1.75rem, 4vw, 4rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; } .txt p { max-width: 32rem; } .txt .role { font-weight: 650; } .txt .big { font-size: 1.25rem; line-height: 1.45; font-weight: 550; } .txt .foot { margin-top: auto; padding-top: .75rem; font-size: 1rem; }
+.vis { position: relative; min-height: 24rem; display: grid; place-items: center; overflow: hidden; }
+.c1 { background: var(--green); color: #fff; } .c1 :focus-visible { outline-color: #fff; } .c2 { background: var(--orange); } .c3 { background: var(--pink); } .c4 { background: var(--sky); grid-template-columns: 1fr 1.35fr; }
+@media (min-width: 861px) and (min-height: 680px) { .anim .slot { position: sticky; top: 6.5rem; } }
+.hub { position: relative; width: min(30rem, 92%); aspect-ratio: 1; } .hub > svg { position: absolute; inset: 0; } .hub .core { position: absolute; inset: 35%; border-radius: 28%; background: var(--yellow); color: var(--ink); display: grid; place-items: center; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 850; font-stretch: 118%; } .hub .key { position: absolute; translate: -50% -50%; min-height: 3rem; padding-inline: 1.05rem; }
+.phone { width: 17.5rem; background: #fff; border-radius: 34px 34px 0 0; border: 10px solid var(--ink); border-bottom: 0; padding: 1.4rem 1.1rem 2rem; align-self: end; } .phone > b { font-size: 1.375rem; font-weight: 800; } .dish { display: grid; grid-template-columns: 3.25rem 1fr auto; gap: .8rem; align-items: center; margin-top: 1.1rem; font-weight: 650; line-height: 1.2; } .dish svg { width: 3.25rem; } .dish .key { min-height: 2.75rem; width: 2.75rem; padding: 0; font-size: 1.4rem; box-shadow: 0 4px 0 var(--d); } .phone .send { width: 100%; margin-top: 1.5rem; }
+.swipe { position: relative; width: 16.5rem; height: 22rem; } .piece { position: absolute; inset: 0; border-radius: 24px; background: #fff; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .piece svg { width: 100%; height: 76%; display: block; pointer-events: none; } .piece b { display: block; padding: .8rem 1.2rem 0; font-size: 1.1875rem; font-weight: 800; line-height: 1.2; } .piece span { padding-inline: 1.2rem; font-size: .9375rem; color: var(--soft); }
+.vis .choice { position: absolute; bottom: 1.5rem; display: flex; gap: 1rem; z-index: 20; } .c3 .swipe { margin-bottom: 4.5rem; }
+.sites { align-self: stretch; display: grid; background: #ffffff55; } .sites a { position: relative; display: grid; align-content: center; gap: .3rem; padding: 1.5rem clamp(1.5rem, 3.5vw, 3.5rem); text-decoration: none; overflow: hidden; isolation: isolate; border-top: 2px solid var(--sky); } .sites a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.9,.2,1); } .sites a:hover::before, .sites a:focus-visible::before { transform: none; } .sites b { font-size: clamp(1.5rem, 2.8vw, 2.5rem); font-weight: 850; font-stretch: 105%; letter-spacing: -.03em; line-height: 1.05; transition: font-stretch .45s cubic-bezier(.2,.9,.2,1); } .sites a:hover b { font-stretch: 125%; } .sites a:focus-visible { outline-offset: -6px; }
+
+/* Experience */
+.exp { padding-top: clamp(6rem, 13vw, 11rem); } .exp .grid { display: grid; grid-template-columns: 1.05fr 1.2fr; gap: clamp(2rem, 5vw, 5rem); margin-top: 3rem; }
+.year { position: sticky; top: 7rem; height: calc(100svh - 9rem); max-height: 36rem; border-radius: 32px; background: var(--mint); overflow: hidden; display: grid; place-items: center; font-size: clamp(6rem, 13.8vw, 14rem); font-weight: 900; font-stretch: 100%; letter-spacing: -.06em; line-height: 1; } .digits { display: flex; height: 1em; overflow: hidden; } .digits div { height: 1em; } .digits span { display: block; height: 1em; } html:not(.anim) .year { display: none; } html:not(.anim) .exp .grid { grid-template-columns: 1fr; }
+.job { padding: 2rem; border-radius: 24px; background: var(--mist); transition: background .35s, translate .35s cubic-bezier(.3,1.5,.5,1); } .job + .job { margin-top: 1.25rem; } .job:hover, .job.on { background: var(--c); } .job:hover { translate: -10px 0; } .job h3 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); } .job p { margin-top: .35rem; font-weight: 650; } .job ul { margin-top: 1rem; display: grid; gap: .5rem; } .job li { padding-left: 1.2rem; position: relative; } .job li::before { content: ""; position: absolute; left: 0; top: .5em; width: .5rem; height: .5rem; border-radius: 2px; background: var(--ink); }
+
+/* Skills keyboard */
+.skills { padding-top: clamp(6rem, 13vw, 11rem); perspective: 1600px; } .skills h2 + p { margin-top: 1.25rem; font-size: 1.1875rem; max-width: 36rem; }
+.board { margin-top: 3rem; background: var(--ink); border-radius: 32px; padding: clamp(1.25rem, 3vw, 2.75rem); display: grid; gap: 2.25rem; } .board h3 { color: #fff; font-size: 1.25rem; letter-spacing: -.01em; margin-bottom: 1rem; } .board ul { display: flex; flex-wrap: wrap; gap: 1.1rem .8rem; } .board .key { min-height: clamp(3.5rem, 5.4vw, 5rem); padding-inline: clamp(1.1rem, 2vw, 2rem); font-size: clamp(1.0625rem, 1.6vw, 1.5rem); cursor: default; } .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.25rem; }
+.edu { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem 4rem; padding-top: 3.5rem; } .edu h3 { font-size: 1.5rem; margin-bottom: .8rem; } .edu li + li { margin-top: .4rem; }
+
+/* Contact */
+.contact { margin-top: clamp(6rem, 13vw, 11rem); background: var(--orange); position: relative; overflow: hidden; padding-block: clamp(6rem, 13vw, 11rem) 5rem; min-height: 100svh; display: flex; align-items: center; } .contact .wrap { width: 100%; position: relative; z-index: 2; } .contact h2 { font-size: clamp(3.4rem, 12.2vw, 13rem); line-height: .9; } .contact h2 .ch { display: inline-block; transform-origin: 50% 88%; } .contact p { margin: 2rem 0; font-size: 1.25rem; font-weight: 550; max-width: 34rem; } .contact .key { min-height: 3.75rem; } .contact .shape { position: absolute; z-index: 1; }
+
+@media (max-width: 860px) {
+  .top nav { display: none; } .card, .c4, .exp .grid, .two, .edu { grid-template-columns: 1fr; } .card { min-height: 0; border-radius: 24px; } .vis { min-height: 27rem; } .hub { width: min(21rem, 96%); } .hub .key { padding-inline: .7rem; min-height: 2.75rem; font-size: .9375rem; }
+  .sites a { min-height: 8rem; }
+  .year { position: sticky; top: 5.75rem; z-index: 5; height: 6rem; font-size: 5rem; border-radius: 18px; } .job:hover { translate: none; } .job { padding: 1.5rem; }
+  .bit.wide { display: none !important; }
+}
+@media (max-width: 600px) {
+  .who span { font-size: .75rem; } .top { gap: .6rem; padding-left: .9rem; } .top .key { padding-inline: .8rem; } .long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scene { padding-top: 6.5rem; } h1 { font-size: 11.4vw; font-stretch: 108%; } h1 br { display: inline; } .lede p { font-size: 1.0625rem; } .lede .acts { gap: .75rem; } .lede .key { padding-inline: 1.1rem; }
+  .win { aspect-ratio: .84; width: 90vw; } .new { grid-template: auto auto 1fr / 1fr 1fr; gap: 10px; padding: 12px; font-size: 13px; } .n-side, .t3 { display: none !important; } .n-title, .n-rows { grid-column: 1 / -1; } .n-title em { padding: .6rem .8rem; } .n-title strong { font-size: 1.7em; } .n-tile { height: 88px; padding: 10px 12px; } .n-tile svg { height: 34px; } .n-rows { gap: 7px; } .n-row { grid-template-columns: 28px 1fr auto; padding: 7px 10px; gap: 10px; } .n-row .crs { display: none; } .n-row i { width: 28px; height: 28px; } .toast { right: -6px; bottom: 10px; padding: .7rem 1rem; }
+  .bit, .shape[data-s="-90"] { display: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="who" href="#main"><b>Seyf Mejri</b><span>Fullstack JavaScript Developer</span></a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
+  <a class="key k-mint" href="#contact">Contact</a>
+  <a class="key k-ink" href="../../public/cv/Seyf-Mejri-CV.pdf" download><span class="long">Download </span>CV</a>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="scene" id="scene">
+  <div class="wrap copy">
+    <h1 aria-label="Old software in, new software out."><span class="l1" aria-hidden="true">Old <br>software in,</span><span class="l2" aria-hidden="true">new <br>software out.</span></h1>
+    <div class="lede"><p>I’m Seyf, a fullstack JavaScript developer in Tunis. For 6 years I’ve built web apps with React, Next.js and Node.js, and I just led the rebuild of a company-wide CRM.</p><div class="acts"><a class="key k-ink" href="#work">See my work</a><a class="key" href="#contact">Contact me</a></div></div>
+  </div>
+  <div class="bit wide" data-z="1.5" style="right:7%;top:17%"><button class="toggle" type="button" role="switch" aria-checked="false" aria-label="A toggle, just for fun"></button></div>
+  <div class="bit wide" data-z="2.3" style="right:2.5%;top:34%" aria-hidden="true"><svg width="88" height="88" viewBox="0 0 88 88"><rect width="88" height="88" rx="24" fill="#ffa3cf"/><path d="M44 66 24 46c-9-11 6-27 20-12 14-15 29 1 20 12z" fill="#0e2a20"/></svg></div>
+  <div class="bit wide" data-z="3" style="right:17%;top:28%" aria-hidden="true"><svg width="70" height="78" viewBox="0 0 70 78"><path d="M8 6 62 40 36 46 24 71z" fill="#8cbcff" stroke="#0e2a20" stroke-width="6" stroke-linejoin="round"/></svg></div>
+  <div class="stage" aria-hidden="true"><div class="win" id="win">
+    <div class="new" id="new">
+      <div class="n-side p"><b>CRM</b><span>Admissions</span><span>Sales</span><span>Support</span><span>Recruiting</span><span>Finance</span><span>Teaching</span></div>
+      <div class="n-title p"><strong>Applications</strong><em>Add applicant</em></div>
+      <div class="n-tile t1 p">This week<svg viewBox="0 0 120 40" preserveAspectRatio="none"><g fill="#0e2a20"><rect x="0" y="22" width="16" height="18" rx="3"/><rect x="26" y="12" width="16" height="28" rx="3"/><rect x="52" y="18" width="16" height="22" rx="3"/><rect x="78" y="4" width="16" height="36" rx="3"/><rect x="104" y="10" width="16" height="30" rx="3"/></g></svg></div>
+      <div class="n-tile t2 p">Replies<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M2 34C20 34 24 14 42 20s22 12 38-2S104 6 118 4" fill="none" stroke="#0e2a20" stroke-width="5" stroke-linecap="round"/></svg></div>
+      <div class="n-tile t3 p">Documents<svg viewBox="0 0 120 40" preserveAspectRatio="none"><rect y="14" width="120" height="14" rx="7" fill="#fff"/><rect y="14" width="82" height="14" rx="7" fill="#0e2a20"/></svg></div>
+      <div class="n-rows" id="nrows"></div>
+    </div>
+    <div class="old" id="old"></div>
+    <div class="toast"><svg viewBox="0 0 24 24" fill="none" stroke="#79e2ac" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg>New version is live</div>
+  </div></div>
+  <p class="note">A recreation with made-up data, not the real system</p>
+</section>
+
+<section class="say"><div class="wrap"><p id="say">Six years, five companies, and one habit: I take a feature all the way, from the database to the button you press.</p></div></section>
+
+<section id="work" tabindex="-1"><div class="wrap">
+  <h2 class="pop">Selected work</h2>
+  <div class="deck">
+    <div class="slot"><article class="card c1"><div class="txt"><h3>Educaro</h3><p class="role">Fullstack Developer, Jan 2025 to present</p><p class="big">I led the rebuild of the company CRM from scratch, moving it from AngularJS to React and TypeScript. Six departments use it every day.</p><p>I designed it mobile-first, built the APIs, reworked login and security, and set up releases that deploy themselves.</p><p class="foot">React, TypeScript, shadcn/ui, Node.js, PHP, MongoDB, MySQL, Docker, GitLab CI/CD</p></div>
+      <div class="vis"><div class="hub" id="hub"><svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#79e2ac" stroke-width="1.2" stroke-linecap="round"><path d="M50 50V11M50 50 84 30M50 50 84 70M50 50V89M50 50 16 70M50 50 16 30"/></svg><div class="core">CRM</div>
+        <span class="key k-mint" style="left:50%;top:11%">Admissions</span><span class="key k-pink" style="left:84%;top:30%">Sales</span><span class="key k-sky" style="left:84%;top:70%">Support</span><span class="key k-orange" style="left:50%;top:89%">Recruiting</span><span class="key" style="left:16%;top:70%">Finance</span><span class="key k-yellow" style="left:16%;top:30%">Teaching</span></div></div></article></div>
+
+    <div class="slot"><article class="card c2"><div class="txt"><h3>Global ENR</h3><p class="role">Fullstack Developer, Feb 2023 to Feb 2024</p><p class="big">I built a restaurant app that about 120 people used to order food and drinks from their phone. Go on, order something.</p><p>I also designed and built the APIs behind an internal ERP, with its HR, finance and marketing modules.</p><p class="foot">React, Tailwind CSS, Node.js, Express, MySQL</p></div>
+      <div class="vis"><div class="phone" data-rise><b>Lunch menu</b>
+        <div class="dish"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#ffd22e"/><path d="M11 28q15-20 30 0-15 17-30 0" fill="#d4621a"/></svg>Grilled chicken<button class="key k-mint add" type="button" aria-label="Add grilled chicken">+</button></div>
+        <div class="dish"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#79e2ac"/><path d="M12 32q-2-18 14-19 16 1 14 19z" fill="#00573a"/></svg>Garden salad<button class="key k-mint add" type="button" aria-label="Add garden salad">+</button></div>
+        <div class="dish"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#8cbcff"/><path d="M16 15h20l-4 23H20z" fill="#0e2a20"/></svg>Mint tea<button class="key k-mint add" type="button" aria-label="Add mint tea">+</button></div>
+        <button class="key k-ink send" id="send" type="button" aria-live="polite">Pick a dish</button></div></div></article></div>
+
+    <div class="slot"><article class="card c3"><div class="txt"><h3>Fripa</h3><p class="role">My own project</p><p class="big">An online store for secondhand clothes in Tunisia, where you shop by swiping. Drag the clothes to try it.</p><p>One piece at a time, keep it or skip it, instead of scrolling an endless catalogue.</p><a class="key" href="https://fripa.shop/">Visit fripa.shop</a></div>
+      <div class="vis"><div class="swipe" id="swipe"></div><div class="choice"><button class="key" type="button" data-go="-1">Skip</button><button class="key k-ink" type="button" data-go="1">Keep</button></div></div></article></div>
+
+    <div class="slot"><article class="card c4"><div class="txt"><h3>Client websites</h3><p class="big">Stores and product sites for brands in the US and France.</p></div>
+      <div class="sites"><a href="https://www.febalcasa.com/it/"><b>Febal Casa USA</b>Italian furniture and interior design, for the US market</a><a href="https://www.aureliagloves.com/"><b>Aurelia Gloves</b>Product site for professional disposable gloves</a><a href="https://weedy.fr/"><b>Weedy</b>Online store for a French e-commerce client</a></div></article></div>
+  </div>
+</div></section>
+
+<section class="exp" id="experience" tabindex="-1"><div class="wrap">
+  <h2 class="pop">Experience</h2>
+  <div class="grid"><div><div class="year" aria-hidden="true"><div class="digits" id="digits"></div></div></div>
+  <div>
+    <article class="job" data-y="2025" style="--c:var(--mint)"><h3>Educaro</h3><p>Fullstack Developer, Jan 2025 to present</p><ul><li>Led the CRM rebuild from AngularJS to React and TypeScript, mobile-first with shadcn/ui.</li><li>Built REST APIs in Node.js and PHP on MongoDB and MySQL.</li><li>Reworked login and authentication to strengthen security.</li><li>Set up Docker and GitLab pipelines that deploy and migrate the database on each release.</li></ul></article>
+    <article class="job" data-y="2024" style="--c:var(--sky)"><h3>Uteek</h3><p>Frontend Developer, Feb 2024 to Dec 2024</p><ul><li>Built responsive booking and event-management interfaces in React and Next.js.</li><li>Managed server data with React Query: caching, background refetching, loading and error states.</li></ul></article>
+    <article class="job" data-y="2023" style="--c:var(--orange)"><h3>Global ENR</h3><p>Fullstack Developer, Feb 2023 to Feb 2024</p><ul><li>Built a restaurant ordering app used by about 120 people.</li><li>Designed and built the APIs of an internal ERP in Node.js, Express and MySQL, plus its HR, finance and marketing modules.</li></ul></article>
+    <article class="job" data-y="2022" style="--c:var(--pink)"><h3>Opus Lab</h3><p>Frontend Developer, Feb 2022 to Feb 2023</p><ul><li>Built an admin dashboard for restaurant owners to manage their establishments.</li><li>Built an app for QR-code menus and online payment.</li></ul></article>
+    <article class="job" data-y="2020" style="--c:var(--yellow)"><h3>Bertsch Innovation</h3><p>Frontend Developer, Aug 2020 to Feb 2022, alongside my Master’s</p><ul><li>Developed features for e-proCAT, a B2B product-catalog SaaS, in Angular 9 and TypeScript, in an Agile team of five.</li></ul></article>
+  </div></div>
+</div></section>
+
+<section class="skills" id="skills" tabindex="-1"><div class="wrap">
+  <h2 class="pop">Skills</h2><p>These keys work. Press them, or type a letter on your own keyboard.</p>
+  <div class="board" id="board">
+    <div><h3>In my current job</h3><ul data-k="k-mint">React|TypeScript|JavaScript|shadcn/ui|Node.js|PHP|REST APIs|MongoDB|MySQL|Docker|GitLab CI/CD|DigitalOcean</ul></div>
+    <div class="two"><div><h3>In earlier jobs</h3><ul data-k="k-yellow">Next.js|React Query|Tailwind CSS|Angular|Express|PWAs</ul></div><div><h3>Also in my toolbox</h3><ul data-k="k-pink">Vue.js|NestJS|PostgreSQL|AI-assisted development</ul></div></div>
+  </div>
+  <div class="edu"><div><h3>Education</h3><ul><li><b>Master’s in Media Engineering (Web Development)</b>, ISAMM Manouba, 2020 to 2022</li><li><b>Bachelor’s in Multimedia Communication</b>, ISAMM Tunis, 2017 to 2020</li></ul></div><div><h3>Languages</h3><ul><li>Arabic, native</li><li>English, C1</li><li>French, B2</li></ul></div></div>
+</div></section>
+
+<section class="contact" id="contact" tabindex="-1">
+  <svg class="shape" data-s="-55" style="right:6%;top:12%;width:clamp(5rem,13vw,12rem)" viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="24" fill="#ffa3cf"/><path d="M44 66 24 46c-9-11 6-27 20-12 14-15 29 1 20 12z" fill="#0e2a20"/></svg>
+  <svg class="shape" data-s="-130" style="right:24%;bottom:-4%;width:clamp(5rem,11vw,10rem)" viewBox="0 0 70 78" aria-hidden="true"><path d="M8 6 62 40 36 46 24 71z" fill="#8cbcff" stroke="#0e2a20" stroke-width="6" stroke-linejoin="round"/></svg>
+  <svg class="shape" data-s="-90" style="right:-2%;bottom:14%;width:clamp(7rem,19vw,18rem)" viewBox="0 0 104 54" aria-hidden="true"><rect width="104" height="54" rx="27" fill="#00573a"/><circle cx="77" cy="27" r="20" fill="#79e2ac"/></svg>
+  <div class="wrap"><h2 aria-label="Let’s build yours."><span aria-hidden="true" class="cl">Let’s build<br>yours.</span></h2><p>Tell me about the role or the project. I’m based in Tunis and work in English, French and Arabic.</p><div class="acts"><a class="key k-ink" href="mailto:mejri.seyf@gmail.com">mejri.seyf@gmail.com</a><a class="key" href="https://www.linkedin.com/in/seyf-mejri-848a8416b">LinkedIn</a><a class="key" href="../../public/cv/Seyf-Mejri-CV.pdf" download>Download CV</a></div></div>
+</section>
+</main>
+
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+<script src="../../node_modules/gsap/dist/SplitText.min.js"></script>
+<script src="../../node_modules/gsap/dist/ScrollToPlugin.min.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
+const people = [["Lina Haddad","Nursing","New",""],["Jonas Weber","German B2","Accepted","ok"],["Omar Trabelsi","IT training","Needs documents","wait"],["Marta Costa","Nursing","Accepted","ok"],["Minh Nguyen","German B1","New",""]]
+
+/* ---------- Content that works with or without animation ---------- */
+$("#nrows").innerHTML = people.map(([n, c, s, k]) => `<div class="n-row p"><i>${n.split(" ").map((w) => w[0]).join("")}</i><b>${n}</b><span class="crs">${c}</span><span class="${k}">${s}</span></div>`).join("")
+$$("[data-k]").forEach((ul) => (ul.innerHTML = ul.textContent.split("|").map((s) => `<li><span class="key ${ul.dataset.k}">${s}</span></li>`).join("")))
+$(".toggle").onclick = (e) => e.currentTarget.setAttribute("aria-checked", e.currentTarget.getAttribute("aria-checked") !== "true")
+
+const keys = $$("#board .key")
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return
+  keys.filter((k) => k.textContent[0].toLowerCase() === e.key.toLowerCase()).forEach((k) => { k.classList.add("down"); setTimeout(() => k.classList.remove("down"), 180) })
+})
+
+let dishes = 0
+const send = $("#send")
+$$(".add").forEach((b) => (b.onclick = () => {
+  send.textContent = `Place order (${++dishes})`
+  if (calm) return
+  const from = b.parentNode.querySelector("svg").getBoundingClientRect(), to = send.getBoundingClientRect(), fly = b.parentNode.querySelector("svg").cloneNode(true)
+  Object.assign(fly.style, { position: "fixed", left: from.left + "px", top: from.top + "px", width: from.width + "px", zIndex: 70, pointerEvents: "none" })
+  document.body.append(fly)
+  gsap.timeline({ onComplete: () => fly.remove() }).to(fly, { x: to.left + to.width / 2 - from.left - from.width / 2, duration: .5, ease: "none" }).to(fly, { y: to.top - from.top, duration: .5, ease: "back.in(1.8)" }, 0).to(fly, { scale: .3, duration: .5 }, 0).fromTo(send, { scaleX: 1.06, scaleY: .9 }, { scale: 1, duration: .5, ease: "elastic.out(1.2,.4)", clearProps: "transform" })
+}))
+send.onclick = () => { send.textContent = dishes ? "Order placed, enjoy!" : "Pick a dish"; dishes = 0 }
+
+const shirt = (c) => `<path d="M76 46 34 70l16 38 18-8v98h84v-98l18 8 16-38-42-24q-34 28-68 0z" fill="${c}"/>`
+const trousers = (c) => `<path d="M66 42h88l12 160h-40L110 92l-16 110H54z" fill="${c}"/>`
+const dress = (c) => `<path d="M82 36h12q16 20 32 0h12l-6 62 34 104H54l34-104z" fill="${c}"/>`
+const clothes = [["Denim shirt","Size M","#ffd22e",shirt("#2d5ea8")],["Summer dress","Size S","#79e2ac",dress("#d4621a")],["Wool trousers","Size L","#8cbcff",trousers("#0e2a20")],["Linen shirt","Size L","#ff8a3d",shirt("#fff")]]
+const swipe = $("#swipe")
+swipe.innerHTML = clothes.map(([n, s, bg, art]) => `<div class="piece"><svg viewBox="0 0 220 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="220" height="230" fill="${bg}"/>${art}</svg><b>${n}</b><span>${s}</span></div>`).join("")
+let pile = $$(".piece", swipe), flying = false
+const settle = (d = .5) => pile.forEach((c, i) => gsap.to(c, { x: 0, y: i * 12, rotation: [-3, 5, -7, 9][i], scale: 1 - i * .04, zIndex: 9 - i, duration: calm ? 0 : d, ease: "back.out(1.6)" }))
+function fling(dir) {
+  if (flying) return
+  flying = true
+  const c = pile[0]
+  gsap.to(c, { x: dir * 420, rotation: dir * 40, opacity: 0, duration: calm ? 0 : .4, ease: "power2.in", onComplete() { pile.push(pile.shift()); gsap.set(c, { x: 0, y: 60, zIndex: 0, scale: .8, opacity: 1 }); settle(); flying = false } })
+}
+settle(0)
+$$("[data-go]").forEach((b) => (b.onclick = () => fling(+b.dataset.go)))
+let sx = null, dx = 0
+swipe.addEventListener("pointerdown", (e) => { if (flying || e.button) return; sx = e.clientX; dx = 0; swipe.setPointerCapture(e.pointerId) })
+swipe.addEventListener("pointermove", (e) => { if (sx === null) return; dx = e.clientX - sx; gsap.set(pile[0], { x: dx, rotation: dx / 12 }) })
+const drop = () => { if (sx === null) return; sx = null; Math.abs(dx) > 80 ? fling(Math.sign(dx)) : settle() }
+swipe.addEventListener("pointerup", drop); swipe.addEventListener("pointercancel", drop)
+
+/* ---------- Motion ---------- */
+if (!calm) document.fonts.ready.then(() => {
+  gsap.registerPlugin(ScrollTrigger, SplitText, ScrollToPlugin)
+  document.documentElement.classList.add("anim")
+  const small = innerWidth <= 600, rnd = gsap.utils.random
+
+  // Cut the old screen into tiles. Each tile is the same sheet, clipped to its own cell.
+  const cols = small ? 4 : 6, rows = small ? 5 : 4, old = $("#old")
+  const sheet = `<div class="sheet"><div class="bar">CRM System - Admissions Management</div><div class="menu">${"File,Contacts,Admissions,Sales,Support,Recruiting,Finance,Teaching,Reports,Admin,Help".split(",").map((m) => `<span>${m}</span>`).join("")}</div><div class="cols"><div class="tree">[-] Admissions\n     All applications\n     New\n     Pending docs\n     Accepted\n     Archive 1\n     Archive 2\n[+] Sales\n[+] Support\n[+] Recruiting\n[+] Finance\n[+] Teaching\n[+] Settings</div><div class="main"><div class="filter">${["Name", "Course", "Status", "From", "To"].map((f) => `<span>${f}:<i></i></span>`).join("")}<span class="b">Search</span><span class="b">Reset</span><span class="b">Export</span></div><table><tr><th>ID</th><th>Name</th><th>Course</th><th>Agent</th><th>Stat.</th><th>Doc1</th><th>Doc2</th><th>Action</th></tr>${Array.from({ length: 20 }, (_, i) => { const p = people[i % 5]; return `<tr><td>${10482 - i}</td><td><u>${p[0]}</u></td><td>${p[1]}</td><td>Agent ${i % 3 + 1}</td><td>${p[2].slice(0, 3)}.</td><td>Y</td><td>N</td><td><u>Edit</u> <u>Del</u></td></tr>` }).join("")}</table></div></div></div>`
+  old.innerHTML = Array.from({ length: cols * rows }, (_, i) => {
+    const c = i % cols, r = Math.floor(i / cols), w = 100 / cols, h = 100 / rows
+    return `<div class="tile" data-c="${c}" data-r="${r}" style="clip-path:inset(${r * h}% ${100 - (c + 1) * w - .05}% ${100 - (r + 1) * h - .05}% ${c * w}%);transform-origin:${(c + .5) * w}% ${(r + .5) * h}%">${sheet}</div>`
+  }).join("")
+  const tiles = $$(".tile", old)
+
+  // Letters drop in, then stretch towards the pointer.
+  const split = (el) => new SplitText(el, { type: "words,chars", charsClass: "ch", aria: "none" }).chars
+  const heroChars = split("h1 .l1").concat(split("h1 .l2"))
+  gsap.from(heroChars, { yPercent: () => rnd(-70, -30), rotation: () => rnd(-25, 25), duration: .8, ease: "bounce.out", stagger: { amount: .25, from: "random" } })
+  gsap.from(".bit > *", { scale: 0, rotation: -90, duration: .9, delay: .3, stagger: .1, ease: "back.out(2)" })
+  function stretchy(host, chars) {
+    if (!matchMedia("(hover: hover)").matches) return
+    const set = chars.map((c) => gsap.quickTo(c, "scaleY", { duration: .35, ease: "power3" }))
+    host.addEventListener("pointermove", (e) => { const b = chars.map((c) => c.getBoundingClientRect()); b.forEach((r, i) => set[i](1 + .38 * Math.max(0, 1 - Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.bottom) / 200))) })
+    host.addEventListener("pointerleave", () => set.forEach((s) => s(1)))
+  }
+  stretchy($("h1"), heroChars)
+
+  // The main scene: pinned while the old screen breaks and the new one is built.
+  const l1 = $(".l1"), l2 = $(".l2"), stage = $(".stage"), win = $("#win"), lede = $(".lede"), scene = $("#scene")
+  const topOf = (el) => { let y = 0; for (; el && el !== scene; el = el.offsetParent) y += el.offsetTop; return y }
+  const endTop = () => { const t = topOf(l1) + l2.offsetHeight, room = scene.offsetHeight - 44 - t; return t + Math.max(small ? 16 : 24, (room - win.offsetHeight) / 2) }
+  const fit = () => Math.min(1, (scene.offsetHeight - 60 - topOf(l1) - l2.offsetHeight - 24) / win.offsetHeight)
+  gsap.set(win, { transformOrigin: "50% 0" }); gsap.set(".toast", { scale: 0 }); gsap.set(".note", { opacity: 0 })
+  const parts = $$("#new .p")
+  gsap.set("#new", { backgroundColor: "rgba(238,244,240,0)" })
+  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: scene, start: "top top", end: () => "+=" + innerHeight * (small ? 1.7 : 2.1), pin: true, scrub: .5, invalidateOnRefresh: true } })
+    .to(l1, { x: () => -innerWidth * 1.1, rotation: -8, duration: 2.2, ease: "power2.in" }, 0)
+    .to(lede, { y: -120, autoAlpha: 0, duration: 1.4 }, 0)
+    .to(l2, { y: () => -l1.offsetHeight, duration: 2.4, ease: "power2.inOut" }, .4)
+    .fromTo(stage, { y: () => topOf(lede) + lede.offsetHeight + 36 }, { y: endTop, duration: 2.8, ease: "power1.inOut" }, 0)
+    .fromTo(win, { rotationX: 24, scale: 1 }, { rotationX: 0, scale: fit, duration: 2.8 }, 0)
+    .to(tiles, { x: (i, t) => (t.dataset.c - (cols - 1) / 2) * rnd(130, 260), y: (i, t) => (t.dataset.r - (rows - 1) / 2) * rnd(120, 240) + rnd(-80, 80), rotation: () => rnd(-170, 170), rotationY: () => rnd(-120, 120), scale: () => rnd(.3, 1.1), duration: 3, ease: "power2.in", stagger: { amount: .7, from: "center", grid: [rows, cols] } }, 2.5)
+    .to(tiles, { opacity: 0, duration: .8, stagger: { amount: .7, from: "center", grid: [rows, cols] } }, 4.7)
+    .to(scene, { backgroundColor: "#79e2ac", duration: 1.6 }, 4)
+    .to("#new", { backgroundColor: "rgba(238,244,240,1)", duration: 1 }, 5.2)
+    .from(parts, { x: () => rnd(-1, 1) * innerWidth * .6, y: () => rnd(-1, 1) * innerHeight * .7, rotation: () => rnd(-120, 120), scale: () => rnd(.2, .6), duration: 2.6, ease: "back.out(1.15)", stagger: .13 }, 4.2)
+    .from(parts, { opacity: 0, duration: .4, stagger: .13 }, 4.2)
+    .to(".toast", { scale: 1, rotation: -4, duration: .8, ease: "back.out(2.5)" }, 7.9)
+    .to(".note", { opacity: 1, duration: .5 }, 8)
+    .to(".bit", { y: (i, b) => -innerHeight * .45 * b.dataset.z, rotation: (i, b) => b.dataset.z * 30, duration: 3.4 }, 0) // nearer shapes leave faster
+    .to({}, { duration: 1 }) // hold on the finished screen
+
+  // Pointer parallax: nearer things move further.
+  if (matchMedia("(hover: hover)").matches) {
+    const near = $$(".bit > *").map((b) => [gsap.quickTo(b, "x", { duration: .7, ease: "power3" }), gsap.quickTo(b, "y", { duration: .7, ease: "power3" }), +b.parentNode.dataset.z])
+    const tilt = gsap.quickTo(stage, "rotation", { duration: .8, ease: "power3" })
+    scene.addEventListener("pointermove", (e) => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; near.forEach(([a, b, z]) => { a(-x * 28 * z); b(-y * 28 * z) }); tilt(x * 1.5) })
+    $$(".vis").forEach((v) => { const t = v.firstElementChild; if (t.id === "swipe") return; gsap.set(t, { transformPerspective: 900 }); const a = gsap.quickTo(t, "rotationY", { duration: .6 }), b = gsap.quickTo(t, "rotationX", { duration: .6 }); v.addEventListener("pointermove", (e) => { const r = v.getBoundingClientRect(); a(((e.clientX - r.left) / r.width - .5) * 22); b(-((e.clientY - r.top) / r.height - .5) * 16) }); v.addEventListener("pointerleave", () => { a(0); b(0) }) })
+  }
+
+  // The statement inks in word by word.
+  gsap.fromTo(new SplitText("#say", { type: "words", aria: "none" }).words, { opacity: .16, y: 14 }, { opacity: 1, y: 0, stagger: .1, ease: "none", scrollTrigger: { trigger: "#say", start: "top 82%", end: "bottom 48%", scrub: .4 } })
+  $$(".pop").forEach((h) => gsap.from(new SplitText(h, { type: "chars", aria: "none" }).chars, { yPercent: 90, rotation: () => rnd(-30, 30), scale: .3, opacity: 0, duration: .8, stagger: .025, ease: "back.out(2.2)", scrollTrigger: { trigger: h, start: "top 88%" } }))
+
+  // Deck: a covered card shrinks and tips back.
+  const slots = $$(".slot")
+  slots.forEach((s, i) => {
+    const next = slots[i + 1]
+    if (next && innerWidth > 860 && innerHeight >= 680) gsap.to(s.firstElementChild, { scale: .9 + i * .02, rotation: i % 2 ? 2 : -2, ease: "none", scrollTrigger: { trigger: next, start: "top 80%", end: "top 6.5rem", scrub: true } })
+    gsap.from($$(".txt > :not(.key)", s), { x: -50, opacity: 0, stagger: .06, duration: .7, ease: "power3.out", scrollTrigger: { trigger: s, start: "top 62%" } })
+  })
+  const once = (t) => ({ trigger: t, start: "top 60%" })
+  gsap.from("#hub .key", { left: "50%", top: "50%", scale: 0, duration: 1, stagger: .08, ease: "elastic.out(1,.6)", scrollTrigger: once("#hub"), clearProps: "scale,transform" })
+  gsap.from("#hub path", { strokeDasharray: 60, strokeDashoffset: 60, duration: .8, stagger: .08, scrollTrigger: once("#hub") })
+  gsap.from("[data-rise]", { yPercent: 70, ease: "none", scrollTrigger: { trigger: ".c2", start: "top 90%", end: "top 25%", scrub: .5 } })
+  gsap.from(".sites a", { xPercent: 100, stagger: .12, duration: .8, ease: "power3.out", scrollTrigger: once(".c4") })
+
+  // Year counter: four reels, rolled to the start year of the job you are reading.
+  const digits = $("#digits")
+  digits.innerHTML = '<div>' + Array.from({ length: 10 }, (_, i) => `<span>${i}</span>`).join("") + "</div>"
+  digits.innerHTML = digits.innerHTML.repeat(4)
+  const roll = (y) => gsap.to(digits.children, { yPercent: (i) => -100 * y[i], duration: .8, ease: "back.out(1.3)", stagger: .05, overwrite: true })
+  $$("#digits div").forEach((d, i) => gsap.set(d, { yPercent: -100 * "2025"[i] }))
+  const jobs = $$(".job")
+  jobs.forEach((j) => ScrollTrigger.create({ trigger: j, start: "top 55%", end: "bottom 55%", onToggle: (s) => { if (!s.isActive) return; jobs.forEach((o) => o.classList.toggle("on", o === j)); roll(j.dataset.y); gsap.to(".year", { backgroundColor: getComputedStyle(j).getPropertyValue("--c").trim(), duration: .4 }) } }))
+
+  // Keyboard tips up as it arrives, then a wave of presses runs across it.
+  gsap.from("#board", { rotationX: 48, y: 90, scale: .86, transformOrigin: "50% 100%", ease: "none", scrollTrigger: { trigger: "#board", start: "top bottom", end: "top 62%", scrub: .5 } })
+  ScrollTrigger.create({ trigger: "#board", start: "top 60%", once: true, onEnter: () => keys.forEach((k, i) => { setTimeout(() => k.classList.add("down"), i * 45); setTimeout(() => k.classList.remove("down"), i * 45 + 170) }) })
+
+  // Contact
+  const last = split(".cl")
+  gsap.from(last, { yPercent: () => rnd(-220, -120), rotation: () => rnd(-60, 60), opacity: 0, duration: 1.1, stagger: .035, ease: "bounce.out", scrollTrigger: { trigger: "#contact", start: "top 55%" } })
+  stretchy($("#contact h2"), last)
+  $$(".shape").forEach((s) => gsap.fromTo(s, { y: -s.dataset.s * 3, rotation: 40 }, { y: s.dataset.s * 1.2, rotation: -12, ease: "none", scrollTrigger: { trigger: "#contact", start: "top bottom", end: "bottom bottom", scrub: .6 } }))
+
+  // Links to a section glide there, and keyboard focus follows.
+  $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault()
+    const t = $(a.getAttribute("href"))
+    gsap.to(window, { scrollTo: { y: t, offsetY: t.matches("#main, #contact") ? 0 : t.matches("#work") ? 110 : 0, autoKill: true }, duration: 1, ease: "power3.inOut", onComplete: () => t.focus({ preventScroll: true }) })
+  }))
+  const links = $$(".top nav a")
+  links.forEach((a) => ScrollTrigger.create({ trigger: a.getAttribute("href"), start: "top 50%", end: "bottom 50%", onToggle: (s) => a.classList.toggle("on", s.isActive) }))
+  ScrollTrigger.refresh()
+})
+</script>
+</body>
+</html>

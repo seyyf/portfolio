@@ -9,27 +9,29 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/seyf-mejri-848a8416b",
   linkedinLabel: "linkedin.com/in/seyf-mejri-848a8416b",
   cvPdf: "/cv/Seyf-Mejri-CV.pdf",
-  edition: "Open World Edition",
 
-  /** The 5-second card above the map. */
-  intro: "Fullstack JavaScript developer. 6 years building React/Next.js frontends and Node.js backends for SaaS, ERP, e-commerce and booking products.",
+  /** Under the headline. */
+  intro:
+    "I’m Seyf, a fullstack JavaScript developer in Tunis. For 6 years I’ve built web apps with React, Next.js and Node.js, and I just led the rebuild of a company-wide CRM.",
+  /** The sentence that fills in word by word. */
+  statement: "Six years, five companies, and one habit: I take a feature all the way, from the database to the button you press.",
+  /** Search results and link previews. */
+  description:
+    "Fullstack JavaScript developer in Tunis with 6 years of experience building React/Next.js frontends and Node.js backends. See the work, read the CV or get in touch.",
+  /** The CV's own summary. */
   summary:
     "Fullstack JavaScript developer with 6 years of experience building React/Next.js frontends and Node.js backends for SaaS, ERP, e-commerce and booking products. Recently led the full rebuild of a company CRM from AngularJS to React/TypeScript. Comfortable owning features end to end, from database design to UI and deployment.",
-
-  hudLine: "6 YRS · 5 COMPANIES · TUNIS",
-  careerStats: [
-    { value: "6", label: "years" },
-    { value: "5", label: "companies" },
-    { value: "9", label: "projects" },
-    { value: "3", label: "languages" },
-  ],
-
-  loadingTips: [
-    "Tip: Seyf rebuilt an entire company CRM from AngularJS to React/TypeScript.",
-    "Tip: His restaurant PWA is used by about 120 people to order from their phone.",
-    "Tip: Recruiters can skip straight to the CV at any time.",
-  ],
-
-  /** Placeholder: replace with a real photo (any format) and update the path and size. */
-  portrait: { src: "/images/intro/portrait.webp", alt: "Illustrated portrait of Seyf Mejri (placeholder)", width: 900, height: 1200 },
 } as const
+
+export const education = [
+  { degree: "Master’s in Media Engineering (Web Development)", school: "ISAMM Manouba", dates: "2020 to 2022" },
+  { degree: "Bachelor’s in Multimedia Communication", school: "ISAMM Tunis", dates: "2017 to 2020" },
+]
+
+export const languages = [
+  { name: "Arabic", level: "native" },
+  { name: "English", level: "C1" },
+  { name: "French", level: "B2" },
+]
+
+export const hobbies = ["Playing chess", "Going to the gym"]

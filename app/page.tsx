@@ -1,29 +1,29 @@
-import { LoadingScreen } from "@/components/intro/LoadingScreen"
-import { IntroCard } from "@/components/map/IntroCard"
-import { MapArt } from "@/components/map/MapArt"
-import { MapPreview } from "@/components/map/MapPreview"
-import { MissionList } from "@/components/map/MissionList"
-import { mapCss } from "@/components/map/styles"
-import { WorldMap } from "@/components/map/WorldMap"
+import { Contact } from "@/components/home/Contact"
+import { Experience } from "@/components/home/Experience"
+import { Hero } from "@/components/home/Hero"
+import { HomeMotion } from "@/components/home/HomeMotion"
+import { Skills } from "@/components/home/Skills"
+import { Work } from "@/components/home/Work"
+import { SiteHeader } from "@/components/SiteHeader"
+import { profile } from "@/data/profile"
 
-// The map hub: a loading screen on the first visit of the session, the intro card (the page's
-// h1 and the recruiter actions), the full map of Greater Tunis with every mission, and the
-// mission list. On phones the map is a static preview that opens a full-screen map.
 export default function Home() {
   return (
-    <>
-      <LoadingScreen />
-      <style href="ow-map" precedence="medium">
-        {mapCss}
-      </style>
-      <section id="map" aria-labelledby="hub-title" className="relative lg:h-svh lg:min-h-[40rem] lg:overflow-hidden">
-        <IntroCard />
-        <MapPreview />
-        <WorldMap>
-          <MapArt />
-        </WorldMap>
-      </section>
-      <MissionList />
-    </>
+    <div className="site">
+      <SiteHeader />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <section className="say" aria-label="In short">
+          <div className="wrap">
+            <p>{profile.statement}</p>
+          </div>
+        </section>
+        <Work />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
+      <HomeMotion />
+    </div>
   )
 }

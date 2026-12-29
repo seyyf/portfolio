@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seyf Mejri, Fullstack JavaScript Developer (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&display=swap">
+<style>
+/* Concept D, Before/After. Static mockup: not part of the app.
+   Green means "after" everywhere; grey Tahoma means "before". */
+:root {
+  --ink: #10231c; --soft: #4a5b54; --line: #d3ddd8; --tint: #e6f1eb; --green: #00744a; --green-deep: #00573a; --white: #fff;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { font: 400 1.0625rem/1.6 "Mona Sans", "Segoe UI", sans-serif; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: .2em; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 84rem; margin-inline: auto; padding-inline: var(--gutter); }
+h1, h2, h3 { font-stretch: 112%; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 750; }
+h3 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); font-weight: 720; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 30; background: #fff; padding: .5rem 1rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.35rem; border-radius: 6px; font-weight: 650; text-decoration: none; white-space: nowrap; border: 2px solid var(--green); color: var(--green); }
+.btn:hover { background: var(--tint); }
+.btn.main { background: var(--green); color: #fff; } .btn.main:hover { background: var(--green-deep); border-color: var(--green-deep); }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1.75rem; min-height: 4.5rem; }
+.who { margin-right: auto; text-decoration: none; line-height: 1.25; }
+.who b { display: block; font-weight: 750; font-stretch: 112%; font-size: 1.125rem; }
+.who span { font-size: .875rem; color: var(--soft); }
+.top nav { display: flex; gap: 1.5rem; } .top nav a { text-decoration: none; font-weight: 550; padding: .6rem 0; } .top nav a:hover { color: var(--green); text-decoration: underline; }
+.top .btn { min-height: 2.75rem; padding-inline: 1.1rem; }
+
+/* Hero */
+.intro { padding-block: clamp(2rem, 4.5vw, 3.75rem) clamp(1.75rem, 3vw, 2.5rem); }
+h1 { font-size: clamp(2.5rem, 6.4vw, 5.75rem); font-weight: 800; letter-spacing: -.04em; line-height: .98; }
+.lede { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; margin-top: clamp(1.25rem, 2.4vw, 2rem); }
+.lede p { flex: 1 1 26rem; max-width: 38rem; font-size: 1.1875rem; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* The divider */
+.ba { --x: 50%; position: relative; height: clamp(27rem, 60vh, 38rem); overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; container-type: inline-size; border-block: 1px solid var(--line); }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+.after { clip-path: inset(0 0 0 var(--x)); }
+.rule { position: absolute; inset-block: 0; left: var(--x); width: 4px; margin-left: -2px; background: var(--green); pointer-events: none; }
+.grip { position: absolute; top: 50%; left: 50%; width: 4rem; height: 4rem; margin: -2rem; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; border: 4px solid #fff; }
+.ba input { position: absolute; inset: 0; width: 100%; opacity: 0; pointer-events: none; }
+.ba input:focus-visible ~ .rule .grip { outline: 4px solid var(--ink); outline-offset: 2px; }
+.cap { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem 2rem; align-items: center; padding-block: 1rem; }
+.cap p { text-align: center; color: var(--soft); font-size: .9375rem; }
+.cap button { font: inherit; font-weight: 650; color: var(--ink); background: none; border: 0; border-bottom: 3px solid var(--line); padding: .6rem 0; min-height: 2.75rem; cursor: pointer; }
+.cap button:hover, .cap button.on { border-color: var(--green); color: var(--green); }
+
+/* Before: the old CRM */
+.old { font: 11px/1.3 Tahoma, Verdana, sans-serif; color: #222; background: #c9ced4; }
+.old .bar { height: 30px; background: linear-gradient(#5d87b5, #33608f); color: #fff; font-weight: bold; padding: 8px 10px; }
+.old .menu { background: linear-gradient(#f6f6f6, #d5d9de); border-bottom: 1px solid #98a0a8; padding: 5px 8px; display: flex; gap: 14px; white-space: nowrap; }
+.old .cols { display: flex; gap: 6px; padding: 6px; }
+.old .tree { width: 150px; flex: none; background: #fff; border: 1px solid #98a0a8; padding: 6px; height: 700px; line-height: 1.75; color: #14467a; white-space: nowrap; }
+.old .main { flex: 1; min-width: 0; }
+.old .filter { background: #e9ecef; border: 1px solid #98a0a8; padding: 6px; display: flex; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 6px; align-items: center; }
+.old i { font-style: normal; display: inline-block; background: #fff; border: 1px solid #7f8a95; width: 86px; height: 18px; vertical-align: middle; margin-left: 4px; }
+.old .b { background: linear-gradient(#fff, #ccd1d6); border: 1px solid #7f8a95; padding: 2px 9px; border-radius: 2px; }
+.old table { border-collapse: collapse; width: 100%; background: #fff; }
+.old th { background: linear-gradient(#eef1f4, #c6ccd3); text-align: left; } .old th, .old td { border: 1px solid #a9b1b9; padding: 4px 5px; white-space: nowrap; }
+.old tr:nth-child(even) td { background: #edf2f7; } .old td u { color: #14467a; }
+
+/* After: the new CRM */
+.new { background: var(--tint); font-size: .9375rem; line-height: 1.4; display: grid; grid-template-columns: 13.5rem 1fr; }
+.side { background: var(--green-deep); color: #fff; padding: 1.5rem 1rem; }
+.side b { display: block; font-size: 1.125rem; padding: 0 .75rem 1.25rem; font-stretch: 112%; }
+.side span { display: block; padding: .6rem .75rem; border-radius: 6px; } .side .cur { background: #fff; color: var(--green-deep); font-weight: 650; }
+.pane { padding: 1.75rem clamp(1.25rem, 2.5cqw, 2.5rem); min-width: 0; }
+.ph { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.ph strong { font-size: 1.75rem; font-stretch: 112%; letter-spacing: -.02em; }
+.ph em { font-style: normal; background: var(--green); color: #fff; font-weight: 650; padding: .6rem 1rem; border-radius: 6px; }
+.rows { background: #fff; border-radius: 10px; overflow: hidden; }
+.row { display: grid; grid-template-columns: 2.5rem 1.3fr 1.3fr 1fr 8.5rem; gap: 1rem; align-items: center; padding: .8rem 1.25rem; border-top: 1px solid var(--tint); white-space: nowrap; }
+.row:first-child { border: 0; }
+.av { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .8125rem; background: #cfe5da; color: var(--green-deep); }
+.row b { font-weight: 650; } .row .m { color: var(--soft); }
+.st { justify-self: start; padding: .25rem .7rem; border-radius: 99px; font-weight: 600; font-size: .8125rem; background: #dcebfa; color: #174a7c; }
+.st.ok { background: #cfeedd; color: #00573a; } .st.wait { background: #ffedc2; color: #6b4700; }
+@container (max-width: 760px) {
+  /* The old app was not built for phones, so it stays desktop-sized and gets cut off. */
+  .old .in { width: 1000px; }
+  .new { display: block; }
+  .side { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.25rem; } .side b { padding: 0; } .side span { display: none; } .side .cur { display: block; padding: .3rem .8rem; }
+  .pane { padding: 1.1rem 1rem; } .ph { margin-bottom: .9rem; } .ph strong { font-size: 1.375rem; }
+  .row { grid-template-columns: 2.5rem 1fr auto; gap: .1rem .8rem; padding: .7rem .9rem; } .row .av { grid-row: span 2; } .row .st { grid-column: 3; grid-row: 1 / span 2; } .row .m { grid-column: 2; font-size: .8125rem; } .row .who2 { display: none; }
+}
+
+/* Sections */
+section.block { padding-block: clamp(4rem, 9vw, 7.5rem) 0; }
+.case { margin-top: clamp(2rem, 4vw, 3.25rem); }
+.case header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; }
+.meta { color: var(--soft); }
+.three { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 1.75rem; }
+h4 { font-size: 1.0625rem; font-weight: 700; margin-bottom: .5rem; color: var(--green); }
+.dots li { padding-left: 1.1rem; position: relative; } .dots li + li { margin-top: .5rem; } .dots li::before { content: ""; position: absolute; left: 0; top: .65em; width: .4rem; height: .4rem; background: var(--green); }
+.stack { margin-top: 1.5rem; color: var(--soft); } .stack b { color: var(--ink); font-weight: 650; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.pic { height: 21rem; background: var(--tint); overflow: hidden; margin-bottom: 1.5rem; display: grid; place-items: center; }
+.pic svg { width: 100%; height: 100%; }
+.pair p { margin-top: .75rem; max-width: 34rem; }
+.clients { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.clients ul { margin-top: 1.25rem; border-top: 2px solid var(--ink); }
+.clients li { display: grid; grid-template-columns: 1fr 2fr auto; gap: .25rem 2rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+.clients b { font-weight: 700; font-size: 1.1875rem; } .clients a { font-weight: 600; color: var(--green); padding-block: .4rem; }
+.jobs { margin-top: 2rem; border-top: 2px solid var(--ink); }
+.jobs details { border-bottom: 1px solid var(--line); }
+.jobs summary { display: grid; grid-template-columns: 13rem 1fr 1.5rem; gap: .2rem 2rem; padding-block: 1.25rem; cursor: pointer; align-items: baseline; list-style: none; } .jobs summary::-webkit-details-marker { display: none; }
+.jobs summary b { font-size: 1.25rem; font-weight: 700; } .jobs summary:hover b { color: var(--green); }
+.jobs summary i { width: 1rem; height: 1rem; align-self: center; background: linear-gradient(var(--green), var(--green)) center/100% 2px no-repeat, linear-gradient(var(--green), var(--green)) center/2px 100% no-repeat; } .jobs [open] summary i { background-size: 100% 2px, 0 0; }
+.jobs .body { padding: 0 3.5rem 1.75rem 15rem; max-width: 62rem; }
+.know { display: grid; grid-template-columns: 1.5fr 1.2fr 1fr; gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 2rem; }
+.know li { font-size: 1.1875rem; line-height: 1.75; } .know .big li { font-weight: 650; font-size: 1.375rem; line-height: 1.55; } .know .big ul { columns: 2; }
+.edu { display: grid; grid-template-columns: 2.7fr 1fr; gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); } .edu li + li { margin-top: .4rem; }
+.contact { background: var(--green-deep); color: #fff; margin-top: clamp(4.5rem, 9vw, 7.5rem); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.contact h2 { font-size: clamp(2.25rem, 5.5vw, 4.75rem); font-weight: 800; }
+.contact p { margin-top: 1.25rem; font-size: 1.1875rem; max-width: 36rem; } .contact .actions { margin-top: 2rem; }
+.contact .btn { border-color: #fff; color: #fff; } .contact .btn:hover { background: #ffffff22; } .contact .btn.main { background: #fff; color: var(--green-deep); } .contact .btn.main:hover { background: var(--tint); }
+.contact :focus-visible { outline-color: #fff; }
+
+@media (max-width: 860px) {
+  .top nav { display: none; }
+  .three, .pair, .know, .edu { grid-template-columns: 1fr; }
+  .cap { grid-template-columns: 1fr 1fr; } .cap button:last-child { justify-self: end; } .cap button:first-child { justify-self: start; } .cap p { grid-row: 2; grid-column: 1 / -1; text-align: left; }
+  .clients li, .jobs summary { grid-template-columns: 1fr auto; } .clients li span { grid-column: 1; } .clients li a { grid-column: 2; grid-row: 1; }
+  .jobs summary .meta { grid-row: 2; } .jobs summary i { grid-column: 2; grid-row: 1; } .jobs .body { padding: 0 0 1.5rem; }
+}
+@media (max-width: 480px) { .top .wrap { gap: .5rem; } .long { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } .who span { font-size: .8125rem; } .top .btn { padding-inline: .8rem; font-size: .9375rem; } .lede .actions, .lede .actions .btn { width: 100%; } .pic { height: 17rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="who" href="#main"><b>Seyf Mejri</b><span>Fullstack JavaScript Developer</span></a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
+  <a class="btn contact-link" href="#contact">Contact</a>
+  <a class="btn main" href="../../public/cv/Seyf-Mejri-CV.pdf" download><span class="long">Download&nbsp;</span>CV</a>
+</div></header>
+
+<main id="main">
+  <div class="wrap intro">
+    <h1>I rebuild old software into something modern.</h1>
+    <div class="lede">
+      <p>I’m Seyf, a fullstack JavaScript developer in Tunis with 6 years of experience in React, Next.js and Node.js. Most recently I led the rebuild of a company-wide CRM.</p>
+      <div class="actions"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></div>
+    </div>
+  </div>
+
+  <div class="ba" id="ba">
+    <div class="layer old" aria-hidden="true"><div class="in">
+      <div class="bar">CRM System - Admissions Management</div>
+      <div class="menu"><span>File</span><span>Contacts</span><span>Admissions</span><span>Sales</span><span>Support</span><span>Recruiting</span><span>Finance</span><span>Teaching</span><span>Reports</span><span>Admin</span><span>Help</span></div>
+      <div class="cols">
+        <div class="tree">[-] Admissions<br>&nbsp;&nbsp;&nbsp;All applications<br>&nbsp;&nbsp;&nbsp;New<br>&nbsp;&nbsp;&nbsp;Pending documents<br>&nbsp;&nbsp;&nbsp;Accepted<br>&nbsp;&nbsp;&nbsp;Archive 1<br>&nbsp;&nbsp;&nbsp;Archive 2<br>[+] Sales<br>[+] Support<br>[+] Recruiting<br>[+] Finance<br>[+] Teaching<br>[+] Settings</div>
+        <div class="main">
+          <div class="filter"><span>Name:<i></i></span><span>Course:<i></i></span><span>Status:<i></i></span><span>From:<i></i></span><span>To:<i></i></span><span>Agent:<i></i></span><span class="b">Search</span><span class="b">Reset</span><span class="b">Export</span><span class="b">Print</span></div>
+          <table><thead><tr><th>ID</th><th>Last name</th><th>First name</th><th>Course</th><th>Date</th><th>Agent</th><th>Stat.</th><th>Doc1</th><th>Doc2</th><th>Upd.</th><th>Action</th></tr></thead><tbody id="oldRows"></tbody></table>
+        </div>
+      </div>
+    </div></div>
+    <div class="layer after new" aria-hidden="true">
+      <div class="side"><b>CRM</b><span class="cur">Admissions</span><span>Sales</span><span>Support</span><span>Recruiting</span><span>Finance</span><span>Teaching</span></div>
+      <div class="pane"><div class="ph"><strong>Applications</strong><em>Add applicant</em></div><div class="rows" id="newRows"></div></div>
+    </div>
+    <input id="range" type="range" min="0" max="100" value="50" aria-label="Compare the old and new CRM">
+    <div class="rule"><div class="grip"><svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 2 10l7 7M19 3l7 7-7 7"/></svg></div></div>
+  </div>
+  <div class="wrap cap">
+    <button type="button" data-to="100">Before: AngularJS</button>
+    <p>Drag to compare. A recreation with made-up data, not the real system.</p>
+    <button type="button" data-to="0">After: React</button>
+  </div>
+
+  <section class="block" id="work"><div class="wrap">
+    <h2>Selected work</h2>
+    <article class="case" id="educaro">
+      <header><h3>Educaro: a company CRM, rebuilt from scratch</h3><p class="meta">Fullstack Developer, Jan 2025 to present</p></header>
+      <div class="three">
+        <div><h4>The problem</h4><p>The company ran on an AngularJS app with recurring bugs, and it couldn’t support the features teams needed next.</p></div>
+        <div><h4>What I did</h4><ul class="dots"><li>Led the rebuild in React and TypeScript, designed mobile-first with shadcn/ui.</li><li>Built REST APIs in Node.js and PHP on MongoDB and MySQL.</li><li>Reworked login and authentication to strengthen security.</li><li>Set up Docker and GitLab pipelines that deploy and migrate the database on each release.</li></ul></div>
+        <div><h4>The result</h4><p>It’s used every day across the company, by admissions, sales, support, recruiting, finance and teaching.</p></div>
+      </div>
+      <p class="stack"><b>Built with</b> React, TypeScript, shadcn/ui, Node.js, PHP, MongoDB, MySQL, Docker, DigitalOcean, GitLab CI/CD</p>
+    </article>
+
+    <div class="pair">
+      <article>
+        <div class="pic"><svg viewBox="0 0 560 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a restaurant ordering app on a phone"><rect x="170" y="36" width="220" height="400" rx="26" fill="#10231c"/><rect x="180" y="46" width="200" height="390" rx="18" fill="#fff"/><g font-family="Mona Sans,Segoe UI,sans-serif" fill="#10231c"><text x="198" y="84" font-size="18" font-weight="700">Lunch menu</text><g font-size="12.5" font-weight="600"><text x="252" y="126">Grilled chicken</text><text x="252" y="188">Garden salad</text><text x="252" y="250">Mint tea</text></g></g><g fill="#cfe5da"><circle cx="220" cy="130" r="21"/><circle cx="220" cy="192" r="21"/><circle cx="220" cy="254" r="21"/></g><path d="M208 132q12-16 24 0-12 14-24 0" fill="#c4762b"/><path d="M209 196q-2-14 11-15 13 1 11 15z" fill="#00744a"/><path d="M212 245h16l-3 18h-10z" fill="#a9812a"/><g fill="#d3ddd8"><rect x="252" y="134" width="60" height="7" rx="3"/><rect x="252" y="196" width="72" height="7" rx="3"/><rect x="252" y="258" width="48" height="7" rx="3"/></g><g stroke="#00744a" stroke-width="3" stroke-linecap="round"><path d="M352 130h14M359 123v14M352 192h14M359 185v14M352 254h14M359 247v14"/></g><rect x="196" y="292" width="168" height="38" rx="6" fill="#00744a"/><text x="280" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Mona Sans,Segoe UI,sans-serif">Place order</text></svg></div>
+        <h3>Global ENR: ordering app and ERP</h3>
+        <p>A restaurant app that about 120 people used to order food and drinks from their phone. I also designed and built the APIs behind an internal ERP, with its HR, finance and marketing modules.</p>
+        <p class="stack"><b>Built with</b> React, Tailwind CSS, Node.js, Express, MySQL</p>
+      </article>
+      <article>
+        <div class="pic"><svg viewBox="0 0 560 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a clothing card being swiped"><g transform="rotate(-5 280 180)"><rect x="180" y="42" width="200" height="262" rx="14" fill="#b4d3c4"/></g><g transform="translate(34 -4) rotate(9 280 180)"><rect x="180" y="38" width="200" height="266" rx="14" fill="#fff"/><rect x="180" y="38" width="200" height="196" rx="14" fill="#f3c9a8"/><path d="M250 82l-36 20 13 32 15-6v80h76v-80l15 6 13-32-36-20q-30 24-60 0z" fill="#27508f"/><path d="M280 98v110" stroke="#fff" stroke-width="2" stroke-dasharray="1 14" stroke-linecap="round"/><g font-family="Mona Sans,Segoe UI,sans-serif" fill="#10231c"><text x="198" y="262" font-size="16" font-weight="700">Denim shirt</text><text x="198" y="283" font-size="13" fill="#4a5b54">Size M, secondhand</text></g></g><circle cx="466" cy="170" r="30" fill="#00744a"/><path d="M453 171l9 9 18-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Fripa: secondhand shopping by swipe</h3>
+        <p>My own online store for secondhand clothing in Tunisia. Shoppers swipe through pieces one at a time instead of scrolling a catalogue.</p>
+        <p class="stack"><a href="https://fripa.shop/">Visit fripa.shop</a></p>
+      </article>
+    </div>
+
+    <div class="clients"><h3>Client websites</h3><ul>
+      <li><b>Febal Casa USA</b><span>Italian furniture and interior design, for the US market</span><a href="https://www.febalcasa.com/it/">Visit site</a></li>
+      <li><b>Aurelia Gloves</b><span>Product site for professional disposable gloves</span><a href="https://www.aureliagloves.com/">Visit site</a></li>
+      <li><b>Weedy</b><span>Online store for a French e-commerce client</span><a href="https://weedy.fr/">Visit site</a></li>
+    </ul></div>
+  </div></section>
+
+  <section class="block" id="experience"><div class="wrap">
+    <h2>Experience</h2>
+    <div class="jobs">
+      <details open><summary><span class="meta">Jan 2025 to present</span><b>Fullstack Developer, Educaro</b><i></i></summary><div class="body"><p>Leading the rebuild of the internal CRM from AngularJS to React and TypeScript, from the interface to the APIs, authentication and deployment. <a href="#educaro">See the project</a></p></div></details>
+      <details><summary><span class="meta">Feb 2024 to Dec 2024</span><b>Frontend Developer, Uteek</b><i></i></summary><div class="body"><ul class="dots"><li>Built responsive booking and event-management interfaces for an event platform in React and Next.js.</li><li>Managed server state with React Query: caching, background refetching, loading and error states.</li></ul></div></details>
+      <details><summary><span class="meta">Feb 2023 to Feb 2024</span><b>Fullstack Developer, Global ENR</b><i></i></summary><div class="body"><ul class="dots"><li>Built a restaurant PWA used by about 120 people to order from their phone.</li><li>Designed and built the REST APIs of an internal ERP in Node.js, Express and MySQL, plus its HR, finance and marketing modules.</li></ul></div></details>
+      <details><summary><span class="meta">Feb 2022 to Feb 2023</span><b>Frontend Developer, Opus Lab</b><i></i></summary><div class="body"><ul class="dots"><li>Built an admin dashboard for restaurant owners to manage their establishments.</li><li>Built a PWA for QR-code menu access and online payment.</li></ul></div></details>
+      <details><summary><span class="meta">Aug 2020 to Feb 2022</span><b>Frontend Developer, Bertsch Innovation</b><i></i></summary><div class="body"><p>Developed features for e-proCAT, a B2B product-catalog SaaS, in Angular 9 and TypeScript, in an Agile team of five. Worked alongside my Master’s.</p></div></details>
+    </div>
+  </div></section>
+
+  <section class="block" id="skills"><div class="wrap">
+    <h2>Skills</h2>
+    <div class="know">
+      <div class="big"><h4>In my current job</h4><ul><li>React</li><li>TypeScript</li><li>JavaScript</li><li>shadcn/ui</li><li>Node.js</li><li>PHP</li><li>MongoDB</li><li>MySQL</li><li>Docker</li><li>GitLab CI/CD</li><li>DigitalOcean</li><li>REST APIs</li></ul></div>
+      <div><h4>In earlier jobs</h4><ul><li>Next.js</li><li>React Query</li><li>Tailwind CSS</li><li>Angular</li><li>Express</li><li>Progressive web apps</li></ul></div>
+      <div><h4>Also in my toolbox</h4><ul><li>Vue.js</li><li>NestJS</li><li>PostgreSQL</li><li>AI-assisted development</li></ul></div>
+    </div>
+    <div class="edu">
+      <div><h4>Education</h4><ul><li><b>Master’s in Media Engineering (Web Development)</b>, ISAMM Manouba, 2020 to 2022</li><li><b>Bachelor’s in Multimedia Communication</b>, ISAMM Tunis, 2017 to 2020</li></ul></div>
+      <div><h4>Languages</h4><ul><li>Arabic, native</li><li>English, C1</li><li>French, B2</li></ul></div>
+    </div>
+  </div></section>
+
+  <section class="contact" id="contact"><div class="wrap">
+    <h2>Have something that needs building, or rebuilding?</h2>
+    <p>Email me about a role or a project. I’m based in Tunis and work in English, French and Arabic.</p>
+    <div class="actions"><a class="btn main" href="mailto:mejri.seyf@gmail.com">mejri.seyf@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/seyf-mejri-848a8416b">LinkedIn</a><a class="btn" href="../../public/cv/Seyf-Mejri-CV.pdf" download>Download CV</a></div>
+  </div></section>
+</main>
+
+<script>
+// Same fictional applicants on both sides, so the divider changes the design and not the data.
+const people = [["Haddad","Lina","Nursing","12 May","New",""],["Weber","Jonas","German B2","12 May","Accepted","ok"],["Trabelsi","Omar","IT training","11 May","Documents","wait"],["Costa","Marta","Nursing","10 May","Accepted","ok"],["Nguyen","Minh","German B1","9 May","New",""],["Keller","Anna","IT training","9 May","Documents","wait"],["Saidi","Yasmine","German B2","8 May","Accepted","ok"],["Rossi","Paolo","Nursing","7 May","New",""]]
+const agents = ["Agent 1", "Agent 2", "Agent 3"]
+oldRows.innerHTML = [...people, ...people, ...people].map(([l, f, c, d, s], i) => `<tr><td>${10482 - i}</td><td><u>${l}</u></td><td>${f}</td><td>${c}</td><td>${d}</td><td>${agents[i % 3]}</td><td>${s.slice(0, 3)}.</td><td>${i % 2 ? "Y" : "N"}</td><td>${i % 3 ? "Y" : "N"}</td><td>${d}</td><td><u>Edit</u> <u>View</u> <u>Del</u></td></tr>`).join("")
+newRows.innerHTML = people.map(([l, f, c, d, s, k], i) => `<div class="row"><div class="av">${f[0]}${l[0]}</div><b>${f} ${l}</b><span class="m">${c}</span><span class="m who2">${d}</span><span class="st ${k}">${s === "Documents" ? "Needs documents" : s}</span></div>`).join("")
+
+const ba = document.getElementById("ba"), range = document.getElementById("range"), buttons = document.querySelectorAll(".cap button")
+const calm = matchMedia("(prefers-reduced-motion: reduce)")
+let raf = 0, now = 50
+function set(v) {
+  now = Math.min(100, Math.max(0, v))
+  ba.style.setProperty("--x", now + "%")
+  range.value = now
+  range.setAttribute("aria-valuetext", `${Math.round(100 - now)}% of the new CRM shown`)
+  buttons.forEach((b) => b.classList.toggle("on", Math.abs(b.dataset.to - now) < 1))
+}
+function glide(to, ms = 700) {
+  cancelAnimationFrame(raf)
+  if (calm.matches) return set(to)
+  const from = now, t0 = performance.now()
+  raf = requestAnimationFrame(function step(t) {
+    const p = Math.min(1, Math.max(0, (t - t0) / ms))
+    set(from + (to - from) * (1 - (1 - p) ** 4))
+    if (p < 1) raf = requestAnimationFrame(step)
+  })
+}
+const at = (e) => { const r = ba.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100 }
+let dragging = false
+ba.addEventListener("pointerdown", (e) => { if (e.button) return; dragging = true; ba.setPointerCapture(e.pointerId); glide(at(e), 180) })
+ba.addEventListener("pointermove", (e) => { if (dragging) { cancelAnimationFrame(raf); set(at(e)) } })
+for (const n of ["pointerup", "pointercancel"]) ba.addEventListener(n, () => (dragging = false))
+range.addEventListener("input", () => { cancelAnimationFrame(raf); set(+range.value) })
+buttons.forEach((b) => b.addEventListener("click", () => glide(+b.dataset.to)))
+// The page's one entrance: the old screen is wiped away to show most of the new one.
+if (calm.matches) set(22)
+else { set(100); setTimeout(() => now === 100 && !dragging && glide(22, 1400), 500) }
+</script>
+</body>
+</html>

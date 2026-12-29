@@ -324,3 +324,18 @@ New brief from Seyf: the portfolio styled like the UI of a modern open-world gam
 - **Final rebuild:** after the font experiment was reverted, two more `next build` attempts crashed with out-of-memory errors. The source is identical to the last successful build.
 - **Placeholders:** all art is placeholder (clearly marked), and `profile.siteUrl` is `https://example.com`.
 - **Not tested:** physical phones, touch gestures on real devices, and screen readers. Keyboard paths were tested in headless Chrome.
+
+## Phase 7: Build 7, "In pieces" (2026-12-29)
+
+Brief from Seyf: replace the game theme with something attractive that recruiters can navigate easily. A calm first mockup (`design/concepts/d-before-after.html`) was too basic, so a second one (`design/concepts/e-in-pieces.html`) turned the same before/after idea into scroll scenes with GSAP. Seyf chose it and asked for a contact form and a hobbies list.
+
+**Issues found and fixed (all real)**
+| Found | How it was found | Fix |
+|---|---|---|
+| Floating shapes did not move on scroll | Screenshot review | Their triggers started after the pinned hero; moved into the hero timeline |
+| CRM department keys ended up off-centre | Screenshot review | GSAP leaves `translate: none` inline; clear it with the transform |
+| Back from a case study returned to the wrong place | Playwright `scrollY` checks | The page remembers its own scroll position, and no `#section` is left in the URL |
+| Chrome stopped painting at the Educaro card, most often after Back | Frame counts with the main thread idle, then hiding parts one by one | The CRM lines tweened their dash length towards zero; now only the dash offset moves |
+| Typing in the form would have pressed the skill keys | Code review, then a test | Key presses inside fields are ignored |
+
+Testing used production builds in Chrome at 1440, 1366, 1280 and 390px wide, with reduced motion, and a mock Formspree. Not tested: a real phone, Safari or Firefox.

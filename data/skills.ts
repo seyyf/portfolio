@@ -1,47 +1,34 @@
-import { missions } from "@/data/missions"
+// Skills from the CV. No ratings: `level` only says where each one was used.
 
-// Skills for the Stats page. No percentages, no numeric ratings: each skill gets a plain status
-// derived from the CV — "Daily use" (in the current job's stack), "Production" (used in an earlier
-// job), or "Experienced" (in the toolbox). The segmented bar is decorative and follows the status.
+export type Level = "current" | "earlier" | "toolbox"
+export type Area = "Frontend" | "Backend" | "Databases" | "DevOps" | "Tools"
+/** `cv` is the longer wording used on the CV page. */
+export type Skill = { name: string; area: Area; level: Level; cv?: string }
 
-export type SkillStatus = "Daily use" | "Production" | "Experienced" | "Native" | "C1" | "B2"
-export type Skill = { name: string; status: SkillStatus }
-export type StatTab = { id: string; label: string; skills: Skill[] }
-
-const ALIASES: Record<string, string[]> = {
-  Angular: ["Angular"],
-  JavaScript: ["React", "Angular", "Node.js", "Next.js"],
-  PWAs: [],
-  "Git (GitHub, GitLab, Bitbucket)": ["GitHub", "GitLab", "GitLab CI/CD"],
-}
-const current = missions.find((m) => m.status === "IN PROGRESS")!
-
-function statusOf(name: string): SkillStatus {
-  const names = ALIASES[name] ?? [name]
-  if (current.gear.some((g) => names.includes(g))) return "Daily use"
-  if (name === "PWAs") return "Production" // the Opus Lab and Global ENR PWAs
-  if (missions.some((m) => m.gear.some((g) => names.includes(g)))) return "Production"
-  return "Experienced"
-}
-
-const tab = (id: string, label: string, names: string[]): StatTab => ({ id, label, skills: names.map((name) => ({ name, status: statusOf(name) })) })
-
-export const statTabs: StatTab[] = [
-  tab("frontend", "Frontend", ["JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Angular", "React Query", "Tailwind CSS", "shadcn/ui", "PWAs"]),
-  tab("backend", "Backend", ["Node.js", "Express", "NestJS", "PHP", "REST APIs"]),
-  tab("databases", "Databases", ["PostgreSQL", "MongoDB", "MySQL"]),
-  tab("devops", "DevOps", ["Docker", "GitLab CI/CD", "DigitalOcean"]),
-  tab("tools", "Tools", ["Git (GitHub, GitLab, Bitbucket)", "AI-assisted development (Claude, Codex, OpenAI API)"]),
-  {
-    id: "languages",
-    label: "Languages",
-    skills: [
-      { name: "Arabic", status: "Native" },
-      { name: "English", status: "C1" },
-      { name: "French", status: "B2" },
-    ],
-  },
+export const skills: Skill[] = [
+  { name: "React", area: "Frontend", level: "current" },
+  { name: "TypeScript", area: "Frontend", level: "current" },
+  { name: "JavaScript", area: "Frontend", level: "current" },
+  { name: "shadcn/ui", area: "Frontend", level: "current" },
+  { name: "Node.js", area: "Backend", level: "current" },
+  { name: "PHP", area: "Backend", level: "current" },
+  { name: "REST APIs", area: "Backend", level: "current" },
+  { name: "MongoDB", area: "Databases", level: "current" },
+  { name: "MySQL", area: "Databases", level: "current" },
+  { name: "Docker", area: "DevOps", level: "current" },
+  { name: "GitLab CI/CD", area: "DevOps", level: "current" },
+  { name: "DigitalOcean", area: "DevOps", level: "current" },
+  { name: "Git", area: "Tools", level: "current", cv: "Git (GitHub, GitLab, Bitbucket)" },
+  { name: "Next.js", area: "Frontend", level: "earlier" },
+  { name: "React Query", area: "Frontend", level: "earlier" },
+  { name: "Tailwind CSS", area: "Frontend", level: "earlier" },
+  { name: "Angular", area: "Frontend", level: "earlier" },
+  { name: "PWAs", area: "Frontend", level: "earlier" },
+  { name: "Express", area: "Backend", level: "earlier" },
+  { name: "Vue.js", area: "Frontend", level: "toolbox" },
+  { name: "NestJS", area: "Backend", level: "toolbox" },
+  { name: "PostgreSQL", area: "Databases", level: "toolbox" },
+  { name: "AI-assisted development", area: "Tools", level: "toolbox", cv: "AI-assisted development (Claude, Codex, OpenAI API)" },
 ]
 
-/** How many of the 5 bar segments light up, by status (decorative, mirrors the label). */
-export const segmentsFor: Record<SkillStatus, number> = { "Daily use": 5, Production: 4, Experienced: 3, Native: 5, C1: 4, B2: 3 }
+export const areas: Area[] = ["Frontend", "Backend", "Databases", "DevOps", "Tools"]
